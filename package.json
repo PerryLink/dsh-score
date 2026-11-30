@@ -151,7 +151,7 @@
     "@deepseek-ai/dsh-package-manifest": "0.2.2-rc.4"
   },
   "scripts": {
-    "check": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run check:lockfile",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run check:lockfile && pnpm run assert:ruler-fresh && pnpm run typecheck:ci && pnpm run build && pnpm run test:coverage && pnpm run verify:artifacts",
     "build": "node scripts/prepare.mjs",
     "prepare": "node scripts/prepare.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
