@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-score-hero-en-dark.webp">
-  <img src="docs/assets/dsh-score-hero-en-light.webp" width="100%" alt="dsh-score: à esquerda o nome do plugin e as frases de valor; à direita, um cartão de pontuação real: a linha install fica em no-evidence e sai do divisor, as outras quatro dimensões trazem a pontuação e o peso, o total ponderado é 88/100 com nota B, e o rodapé indica execução local e sondagem somente leitura">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-en-light.webp" width="100%" alt="dsh-score: à esquerda o nome do plugin e as frases de valor; à direita, um cartão de pontuação real: a linha install fica em no-evidence e sai do divisor, as outras quatro dimensões trazem a pontuação e o peso, o total ponderado é 88/100 com nota B, e o rodapé indica execução local e sondagem somente leitura">
 </picture>
 
 # dsh-score
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add dsh-score
 , `dsh-score` é um pontuador de qualidade local para DeepSeek Harness: dê a ele um repositório do GitHub ou um pacote npm e ele roda as cinco dimensões — sucesso de instalação, manutenção, documentação, segurança e conformidade — devolvendo um cartão estruturado (`schema: "dsh-score/v1"`) ou um ranking JSON + Markdown. Toda conclusão vem de saída real de `gh`/`npm` e cada evidência carrega `source`, `detail` sanitizado e `observedAt`; uma dimensão sem evidência reporta `no-evidence` (pontuação 0, excluída do total ponderado) em vez de um número inventado. A pontuação é somente sob demanda: nada é instalado, compilado ou executado. Este plugin é o pontuador local sob demanda; a camada de evidência pública fica em [`dsh-attention-index`](https://github.com/PerryLink/dsh-attention-index).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-score-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-score-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-score: no topo, três entradas de evidência (sete chamadas gh api somente leitura, npm view --json e o domínio reservado test_drive) alimentam evidence[]; abaixo, a bancada de cinco dimensões cuja largura de coluna é o peso (install 25 / maintenance 20 / documentation 20 / security 20 / compliance 15), com install vazio em 0 e fora do divisor; a barra de pesos mostra 100 a 75, a placa total calcula 6615 / 75 = 88 com nota B, e três saídas fecham a figura: o cartão sc_, o ranking lb_ e score_badge">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-score: no topo, três entradas de evidência (sete chamadas gh api somente leitura, npm view --json e o domínio reservado test_drive) alimentam evidence[]; abaixo, a bancada de cinco dimensões cuja largura de coluna é o peso (install 25 / maintenance 20 / documentation 20 / security 20 / compliance 15), com install vazio em 0 e fora do divisor; a barra de pesos mostra 100 a 75, a placa total calcula 6615 / 75 = 88 com nota B, e três saídas fecham a figura: o cartão sc_, o ranking lb_ e score_badge">
 </picture>
 
-![dsh-score: execução real de terminal](docs/assets/dsh-score-demo.gif)
+![dsh-score: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

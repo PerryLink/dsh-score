@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-score-hero-en-dark.webp">
-  <img src="docs/assets/dsh-score-hero-en-light.webp" width="100%" alt="dsh-score hero: the plugin name and value lines on the left; on the right, a real score card - the install row is no-evidence and drops out of the divisor, the other four dimensions carry their score and weight, the weighted total is 88/100 at grade B, and the footer marks local, on-demand, read-only probes">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-en-light.webp" width="100%" alt="dsh-score hero: the plugin name and value lines on the left; on the right, a real score card - the install row is no-evidence and drops out of the divisor, the other four dimensions carry their score and weight, the weighted total is 88/100 at grade B, and the footer marks local, on-demand, read-only probes">
 </picture>
 
 # dsh-score
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-score
 , `dsh-score` is a local quality scorer for DeepSeek Harness: give it a GitHub repository or an npm package and it runs the five dimensions — install success, maintenance, documentation, security, and compliance — then returns a structured score card (`schema: "dsh-score/v1"`) or a JSON + Markdown leaderboard. Every conclusion comes from real `gh`/`npm` output and every piece of evidence carries `source`, sanitized `detail`, and `observedAt`; a dimension that gathers no evidence reports `no-evidence` (score 0, excluded from the weighted total) instead of a guessed number. Scoring is on demand only — nothing is installed, built, or executed. This plugin is the local on-demand scorer; the public evidence layer lives in [`dsh-attention-index`](https://github.com/PerryLink/dsh-attention-index).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-score-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-score-flow-v5-light.svg" width="100%" alt="dsh-score structure: three intake channels on top (seven read-only gh api calls, npm view --json, and the reserved test_drive domain) feed evidence[]; below them the five-dimension bench whose column width is the weight (install 25 / maintenance 20 / documentation 20 / security 20 / compliance 15), with install hollow at 0 and removed from the divisor; the weight rail shows 100 to 75, the total plate computes 6615 / 75 = 88 at grade B, and three outputs close the figure: the sc_ score card, the lb_ leaderboard, and score_badge">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-flow-v5-light.svg" width="100%" alt="dsh-score structure: three intake channels on top (seven read-only gh api calls, npm view --json, and the reserved test_drive domain) feed evidence[]; below them the five-dimension bench whose column width is the weight (install 25 / maintenance 20 / documentation 20 / security 20 / compliance 15), with install hollow at 0 and removed from the divisor; the weight rail shows 100 to 75, the total plate computes 6615 / 75 = 88 at grade B, and three outputs close the figure: the sc_ score card, the lb_ leaderboard, and score_badge">
 </picture>
 
-![dsh-score: real terminal run](docs/assets/dsh-score-demo.gif)
+![dsh-score: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
