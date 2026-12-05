@@ -21,10 +21,18 @@ const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const runner = join(repositoryRoot, 'scripts', 'loader-runner.mjs')
 const builtEntry = join(repositoryRoot, 'lib', 'index.js')
 
-/** One cordis.yml: the real tools service row, then the built plugin row with config. */
+/**
+ * One cordis.yml: the alpha.4 session stack (store + persisted data + projection),
+ * the real tools service and its native root registry, then the built plugin row
+ * with config.
+ */
 function configFor(pluginRow: string, configLines: string[] = []): string {
   return [
+    "- name: '@deepseek-ai/dsh-session-store'",
+    "- name: '@deepseek-ai/dsh-session-data-persisted'",
+    "- name: '@deepseek-ai/dsh-session-projection'",
     "- name: '@deepseek-ai/dsh-tools'",
+    "- name: '@deepseek-ai/dsh-tool-registry-native'",
     `- name: ${JSON.stringify(pluginRow)}`,
     ...(configLines.length > 0 ? ['  config: ', ...configLines.map(line => `    ${line}`)] : []),
     '',
@@ -69,7 +77,7 @@ describe('Loader composition', () => {
     expect(summary.tools).toContain('score_report')
     expect(summary.command).toBe('score')
     expect(summary.storageDomainOptional).toBe(true)
-  })
+  }, 60_000)
 
   it('rejects an out-of-range batch cap through the Loader', () => {
     const configPath = join(temporaryRoot, 'invalid-batch.yml')
@@ -77,7 +85,7 @@ describe('Loader composition', () => {
     const evidence = runRunner(configPath)
     expect(evidence.status).not.toBe(0)
     expect(evidence.stderr).toMatch(/maxBatchTargets/u)
-  })
+  }, 60_000)
 
   it('rejects all-zero weights through the Loader', () => {
     const configPath = join(temporaryRoot, 'invalid-weights.yml')
@@ -92,7 +100,7 @@ describe('Loader composition', () => {
     const evidence = runRunner(configPath)
     expect(evidence.status).not.toBe(0)
     expect(evidence.stderr).toMatch(/at least one dimension weight/u)
-  })
+  }, 60_000)
 
   it('a default export fails through the Loader with the missing-inject reason', () => {
     const wrapper = join(temporaryRoot, 'default-export.mjs')
@@ -107,7 +115,7 @@ describe('Loader composition', () => {
     const evidence = runRunner(configPath)
     expect(evidence.status).not.toBe(0)
     expect(evidence.stderr).toMatch(/without inject/u)
-  })
+  }, 60_000)
 })
 
 describe('teardown', () => {

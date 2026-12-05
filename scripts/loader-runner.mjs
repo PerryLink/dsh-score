@@ -71,7 +71,7 @@ try {
   await rethrowFirstFailedRow()
 
   // Authoritative registries carry the plugin's contributions.
-  const toolNames = ctx.tools.schemas().map(schema => schema.name)
+  const toolNames = ctx.tools.getAll().map(tool => tool.name)
   for (const name of ['score', 'score_report']) {
     if (!toolNames.includes(name)) {
       throw new Error(`Loader composition: ${name} tool is missing from the tools registry`)
