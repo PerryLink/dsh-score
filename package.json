@@ -1,6 +1,6 @@
 {
   "name": "dsh-score",
-  "version": "0.2.31",
+  "version": "0.2.32",
   "description": "Multi-dimensional quality scoring for DeepSeek Harness plugins: scores one repo or npm package across install success (consuming dsh-test-drive results), maintenance activity, documentation completeness, security scan, and protocol compliance — every conclusion backed by real CLI evidence with audit timestamps — and produces a JSON/Markdown leaderboard report",
   "repository": {
     "type": "git",
@@ -65,18 +65,12 @@
     "permissions": [
       "fs:read",
       "subprocess:spawn",
-      "session:append",
       "network:inherit",
       "native-code:none"
     ],
     "compatibility": {
       "dshVersions": [
-        "0.1.2-rc.1",
-        "0.1.5-rc.2",
-        "0.1.7-alpha.2",
-        "0.1.7-rc.1",
-        "0.1.7-rc.2",
-        "0.2.1-alpha.1"
+        "0.2.3-alpha.4"
       ]
     },
     "capability": {

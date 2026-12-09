@@ -378,7 +378,7 @@ Evidencia estática: la insignia de verificación de `dsh-plugin-doctor` se alim
 
 | Componente | Versión |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.2.3-alpha.1`** (tag de GitHub). El gate `engines.dsh` es `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; los pins de dev/test y la regla `typecheck:ci` miden `0.2.2-rc.1`. El seam `ctx.jobs` usa el contrato `SessionId`. |
+| DeepSeek Harness | **`dsh-v0.2.3-alpha.4`** (tag de GitHub). El gate `engines.dsh` es `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; los pins de dev/test y la regla `typecheck:ci` miden `0.2.3-alpha.4`. El seam `ctx.jobs` usa el contrato `SessionId`. |
 | Node.js | `^22.19.0 \|\| >=24.9.0` |
 | Gestor de paquetes | `pnpm@11.7.0` |
 | Plataforma | Windows / macOS / Linux (plugin solo host) |
@@ -403,7 +403,7 @@ pnpm run build && pnpm run verify:self-contained && pnpm run verify:artifacts &&
 pnpm run check:readmes                             # consistencia de los README en cinco idiomas
 ```
 
-- `typecheck` resuelve `@deepseek-ai/*` a través del checkout local del harness; `typecheck:ci` comprueba contra los tipos publicados `0.2.2-rc.1`.
+- `typecheck` resuelve `@deepseek-ai/*` a través del checkout local del harness; `typecheck:ci` comprueba contra los tipos publicados `0.2.3-alpha.4`.
 - Los tests usan el `Context`/`Session`/`ToolRuntime`/`LocalJobRegistry`/stack de storage reales con un proveedor de subprocesos scriptado.
 - Puntuación con CLI real (requiere `gh`/`npm` en PATH y `gh` autenticado): invoca `score` desde un perfil montado.
 - Release: `node scripts/release.mjs <x.y.z>` (sube versión, sella CHANGELOG, re-ejecuta el gate, commit + tag; nunca push).

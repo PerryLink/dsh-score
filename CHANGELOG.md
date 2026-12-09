@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.32] - 2026-12-09
+
+### Fixed
+
+- **Published peer ranges now accept the current host.** `@deepseek-ai/cordis` is `^4.0.5-alpha.1 || ~4.2.0-alpha.3` and `@deepseek-ai/schemastery` is `^3.18.5-alpha.1 || ~3.20.0-alpha.3`; 0.2.31 shipped the old single-arm ranges, which reject cordis `4.2.0-alpha.3`.
+- **Compatibility stamps** now name `0.2.3-alpha.4` (the actual devDependency line) in all five READMEs.
+- **Workshop metadata:** `dshVersions` lists `0.2.3-alpha.4` instead of 0.1.x–0.2.1, and the unused `session:append` permission is gone.
+
 ## [0.2.28] - 2026-11-05
 
 ### Changed
