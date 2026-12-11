@@ -7,7 +7,7 @@
 
 # dsh-score
 
-Current version `0.2.31`.
+Current version `0.2.32`.
 
 **Turn any repository or npm package into a five-dimension quality scorecard with evidence links — install, maintenance, docs, security, compliance, every point traceable.**
 
