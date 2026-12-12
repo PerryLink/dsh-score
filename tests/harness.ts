@@ -16,6 +16,7 @@ import AgentRegistry from '@deepseek-ai/dsh-agent'
 import LocalJobRegistry from '@deepseek-ai/dsh-jobs-local'
 import { buildSessionHeader, checkSessionLog, SessionId, type Session } from '@deepseek-ai/dsh-session'
 import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SessionStore from '@deepseek-ai/dsh-session-store'
 import Storage from '@deepseek-ai/dsh-storage'
@@ -192,11 +193,13 @@ export interface Harness {
  *
  * Alpha.4 removed `ctx.sessions.create`; the supported synchronous test path is
  * array-backed SessionData handed to `ctx.sessions.prepare`, followed by the
- * fiber-owned enter/announce pair. No `ctx.sessionData` provider is needed for
- * an in-memory Session that never forks or resumes.
+ * fiber-owned enter/announce pair. 0.3 array data binds the `sessionData`
+ * service that creates it, so the base mounts a provider first.
  */
 function createLiveSession(ctx: Context, id: SessionId): Session {
-  const data = new ArraySessionData(checkSessionLog(id, buildSessionHeader(id), undefined, undefined, 'snapshot'))
+  const sessionData = ctx.get('sessionData')
+  if (sessionData === undefined) throw new Error('harness: createLiveSession requires the sessionData service (mount PersistedSessionDataService first)')
+  const data = new ArraySessionData(checkSessionLog(id, buildSessionHeader(id), undefined, undefined, 'snapshot'), sessionData)
   const session = ctx.sessions.prepare(data, { mode: 'create' })
   ctx.effect(function* () {
     yield ctx.sessions.enter(session)
@@ -215,6 +218,9 @@ function createLiveSession(ctx: Context, id: SessionId): Session {
 export async function mountHarness(options: HarnessOptions = {}): Promise<Harness> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  // 0.3: array data binds the creating `sessionData` service and the
+  // projection registry (hence AgentRegistry) injects it; mount it first.
+  await ctx.plugin(PersistedSessionDataService)
   const session = createLiveSession(ctx, SessionId('dsh-score-harness'))
   session.append('turn/start', { turn: 1 })
   ctx.provide('systemPrompt', { tools: () => () => undefined, section: () => () => undefined } as never)

@@ -11,7 +11,7 @@
 
 DeepSeek Harness के लिए स्थानीय स्कोरर: साक्ष्य केवल, `gh api` और `npm view` से इकट्ठा करता है — लक्ष्य को कभी इंस्टॉल, बिल्ड या चलाता नहीं — और संख्या गढ़ने के बजाय `no-evidence` दर्ज करता है।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
