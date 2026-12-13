@@ -3,12 +3,14 @@
     "path": "docs/assets/dsh-score-hero.png",
     "kind": "hero",
     "alt": "dsh-score terminal output",
-    "caption": "Real dsh-score test run; 102 tests passed."
+    "caption": "Illustrative mockup: rendered from dsh-score test run; 102 tests passed.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-score-demo.gif",
     "kind": "demo",
     "alt": "Animated dsh-score terminal session",
-    "caption": "The same run, assembled line by line."
+    "caption": "Illustrative mockup: The same run, assembled line by line.",
+    "illustrative": true
   }
 ]

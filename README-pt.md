@@ -45,9 +45,9 @@ dsh plugin --profile <name> add dsh-score
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-score: no topo, três entradas de evidência (sete chamadas gh api somente leitura, npm view --json e o domínio reservado test_drive) alimentam evidence[]; abaixo, a bancada de cinco dimensões cuja largura de coluna é o peso (install 25 / maintenance 20 / documentation 20 / security 20 / compliance 15), com install vazio em 0 e fora do divisor; a barra de pesos mostra 100 a 75, a placa total calcula 6615 / 75 = 88 com nota B, e três saídas fecham a figura: o cartão sc_, o ranking lb_ e score_badge">
 </picture>
 
-![dsh-score: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-demo.gif)
+![dsh-score: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 ## Instalação em três passos
 
