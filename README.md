@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-zh-light.webp" width="100%" alt="dsh-score 配图：左侧是插件名与价值句；右侧是一张真实评分卡——install 行标为 no-evidence 并从分母中剔除，maintenance、documentation、security、compliance 四行各带分数与权重，加权后总分 88/100、等第 B；底部标注本地按需、只读采证">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-tool-card-2026-12-13.png" width="100%" alt="dsh-score 真实工具结果卡片：DeepSeek Harness Web UI 中 score 工具调用展开后的输入参数与工具真实返回的五维评分卡（总分 88/100、等第 B、verdict healthy；install 维度如实记 no-evidence 不参与加权，维护/文档/安全/合规各自带证据来源与观测时间；卡片输出区在 Web UI 中可滚动，截图展示其顶部——评分 id、目标、等第、verdict 与维度表表头）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>score</code> 工具结果的真实渲染——输入为仓内 `test/tools.spec.ts` 的 GOOD_REPO_SCRIPTS 脚本化子进程夹具（`gh api` / `npm view` 的离线回答），输出是工具真实返回的五维评分卡（总分 88/100、等第 B、verdict healthy；install 维度如实记 no-evidence 不参与加权，维护/文档/安全/合规各自带证据来源与观测时间；卡片输出区在 Web UI 中可滚动，截图展示其顶部——评分 id、目标、等第、verdict 与维度表表头）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-score
 
-当前版本 `0.2.36`。
+当前版本 `0.2.37`。
 
 **给任意仓库或 npm 包打一张带证据链接的五维质量评分卡——安装、维护、文档、安全、合规，每一分都能追溯。**
 
@@ -409,6 +408,9 @@ pnpm run check:readmes                             # 五语 README 一致性
 - 测试使用真实 `Context`/`Session`/`ToolRuntime`/`LocalJobRegistry`/存储栈，子进程 provider 为脚本化实现。
 - 真实 CLI 评分（需 PATH 有 `gh`/`npm`，`gh` 已认证）：在已挂载 profile 中调用 `score`。
 - 发布：`node scripts/release.mjs <x.y.z>`（升版本、盖 CHANGELOG、重跑门禁、提交 + tag；绝不 push）。
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-score-tool-card-2026-12-13.png`：`score` 在仓内 `test/tools.spec.ts` 的 GOOD_REPO_SCRIPTS 脚本化子进程夹具（`gh api` / `npm view` 的离线回答）上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入与 provider 回答取自仓内测试夹具或内置资源，构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
+
 - README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画 hero 横幅、手写 SVG 画结构图），可重复执行；旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用，README 只引用新的 hero 与 flow-v5 结构图（各含深浅双版）。
 
 Topics：`dsh`、`dsh-plugin`、`deepseek-harness`、`deepseek`、`cordis`、`plugin-scoring`、`quality-score`、`leaderboard`、`supply-chain`

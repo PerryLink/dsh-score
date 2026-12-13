@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-en-light.webp" width="100%" alt="dsh-score: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर एक वास्तविक स्कोर कार्ड — install पंक्ति no-evidence है और भाजक से बाहर रहती है, शेष चार आयाम अपना स्कोर और भार लेकर आते हैं, भारित कुल 88/100 तथा ग्रेड B है; पाद में स्थानीय, मांग-आधारित, केवल-पढ़ने वाली जाँच लिखी है">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-tool-card-2026-12-13.png" width="100%" alt="dsh-score का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में score कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और पाँच-आयामी स्कोर कार्ड (कुल 88/100, ग्रेड B, verdict healthy; install ईमानदारी से no-evidence है और भार से बाहर, जबकि maintenance/documentation/security/compliance प्रत्येक के साथ एविडेंस स्रोत और अवलोकन समय है; कार्ड का आउटपुट क्षेत्र स्क्रॉल करने योग्य है, इसलिए स्क्रीनशॉट उसका शीर्ष भाग दिखाता है — स्कोर id, लक्ष्य, ग्रेड, verdict और आयाम तालिका का शीर्ष)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>score</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी का `test/tools.spec.ts` स्क्रिप्टेड सबप्रोसेस fixture `GOOD_REPO_SCRIPTS` (ऑफ़लाइन `gh api` / `npm view` उत्तर) है और आउटपुट पाँच-आयामी स्कोर कार्ड (कुल 88/100, ग्रेड B, verdict healthy; install ईमानदारी से no-evidence है और भार से बाहर, जबकि maintenance/documentation/security/compliance प्रत्येक के साथ एविडेंस स्रोत और अवलोकन समय है; कार्ड का आउटपुट क्षेत्र स्क्रॉल करने योग्य है, इसलिए स्क्रीनशॉट उसका शीर्ष भाग दिखाता है — स्कोर id, लक्ष्य, ग्रेड, verdict और आयाम तालिका का शीर्ष)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-score
 
@@ -407,6 +406,9 @@ pnpm run check:readmes                             # पाँच-भाषा R
 - टेस्ट असली `Context`/`Session`/`ToolRuntime`/`LocalJobRegistry`/storage स्टैक और स्क्रिप्टेड subprocess provider का उपयोग करते हैं।
 - असली CLI स्कोरिंग (`gh`/`npm` PATH पर और `gh` प्रमाणित होना चाहिए): माउंटेड profile से `score` चलाएँ।
 - रिलीज़: `node scripts/release.mjs <x.y.z>` (संस्करण बढ़ाता, CHANGELOG सील करता, गेट फिर चलाता, commit + tag; कभी push नहीं)।
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-score-tool-card-2026-12-13.png`: `score` रिपॉज़िटरी का `test/tools.spec.ts` स्क्रिप्टेड सबप्रोसेस fixture `GOOD_REPO_SCRIPTS` (ऑफ़लाइन `gh api` / `npm view` उत्तर) पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट और provider उत्तर रिपॉज़िटरी के टेस्ट fixtures या बंडल संसाधनों से हैं, और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
+
 - README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनते हैं (hero बैनर Pillow से, संरचना आरेख हाथ से लिखे SVG से) और दोबारा चलाना सुरक्षित है; पुराना एक-रूप फ़्लो आरेख और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में रहते हैं, जबकि README केवल नए hero और flow-v5 संरचना आरेख का संदर्भ देते हैं, दोनों के हल्के और गहरे संस्करण।
 
 विषय: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `plugin-scoring`, `quality-score`, `leaderboard`, `supply-chain`

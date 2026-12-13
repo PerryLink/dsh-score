@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-en-light.webp" width="100%" alt="dsh-score: à esquerda o nome do plugin e as frases de valor; à direita, um cartão de pontuação real: a linha install fica em no-evidence e sai do divisor, as outras quatro dimensões trazem a pontuação e o peso, o total ponderado é 88/100 com nota B, e o rodapé indica execução local e sondagem somente leitura">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-score: a chamada score expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o cartão de pontuação de cinco dimensões (total 88/100, nota B, veredicto healthy; install fica honestamente como no-evidence e fora da ponderação, enquanto maintenance/documentation/security/compliance levam fonte de evidência e hora de observação; a região de saída do cartão é deslocável, pelo que a captura mostra a sua parte superior: id da pontuação, alvo, nota, veredicto e cabeçalho da tabela de dimensões)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>score</code> — a entrada é o fixture de subprocesso com script `GOOD_REPO_SCRIPTS` de `test/tools.spec.ts` do repositório (respostas offline de `gh api` / `npm view`) e a saída é cartão de pontuação de cinco dimensões (total 88/100, nota B, veredicto healthy; install fica honestamente como no-evidence e fora da ponderação, enquanto maintenance/documentation/security/compliance levam fonte de evidência e hora de observação; a região de saída do cartão é deslocável, pelo que a captura mostra a sua parte superior: id da pontuação, alvo, nota, veredicto e cabeçalho da tabela de dimensões). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-score
 
@@ -407,6 +406,9 @@ pnpm run check:readmes                             # consistência dos README em
 - Os testes usam o `Context`/`Session`/`ToolRuntime`/`LocalJobRegistry`/stack de storage reais com um provedor de subprocesso roteirizado.
 - Pontuação com CLI real (exige `gh`/`npm` no PATH e `gh` autenticado): invoque `score` de um perfil montado.
 - Release: `node scripts/release.mjs <x.y.z>` (sobe versão, sela o CHANGELOG, roda o gate de novo, commit + tag; nunca push).
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-score-tool-card-2026-12-13.png`: `score` foi executada de verdade sobre o fixture de subprocesso com script `GOOD_REPO_SCRIPTS` de `test/tools.spec.ts` do repositório (respostas offline de `gh api` / `npm view`) (execução local de `tool.execute()` + `tool.output.render()`; as entradas e respostas dos fornecedores vêm de fixtures do repositório ou recursos incluídos, e a construção da entrada está registada no `capture.json` ao lado); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
+
 - As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para o banner hero, SVG escrito à mão para o diagrama de estrutura) e podem ser reexecutadas; o diagrama de fluxo antigo de uma única pele e as imagens de demonstração ficam em `docs/assets/` para links externos, enquanto os READMEs referenciam apenas o novo hero e o diagrama de estrutura flow-v5, cada um em claro e escuro.
 
 Tópicos: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `plugin-scoring`, `quality-score`, `leaderboard`, `supply-chain`

@@ -91,6 +91,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.37] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-score-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `score` output on the repo's scripted subprocess fixture `GOOD_REPO_SCRIPTS` (offline `gh api` / `npm view` answers): total 88/100, grade B, verdict healthy; install is honestly no-evidence and excluded from the weighting, while maintenance/documentation/security/compliance each carry an evidence source and observation time. `capture.json` and `screenshots.json` now record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256, plus how the input was constructed (scripted offline subprocess fixture; no network). README version lines synced to 0.2.37; `src/version.ts` bumped with `package.json`. Generated banner/flow/demo images stay in docs/assets as illustrative mockups. No code/API change.
+
 ## [0.2.36] - 2026-12-13
 
 ### Changed

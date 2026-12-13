@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-hero-en-light.webp" width="100%" alt="dsh-score hero: the plugin name and value lines on the left; on the right, a real score card - the install row is no-evidence and drops out of the divisor, the other four dimensions carry their score and weight, the weighted total is 88/100 at grade B, and the footer marks local, on-demand, read-only probes">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-score/main/docs/assets/dsh-score-tool-card-2026-12-13.png" width="100%" alt="dsh-score real tool-result card: the score call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine five-dimension score card (total 88/100, grade B, verdict healthy; install is honestly no-evidence and excluded from the weighting, while maintenance/documentation/security/compliance each carry an evidence source and observation time; the card's output region is scrollable, so the screenshot shows its top section — score id, target, grade, verdict and the dimension table head)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>score</code> tool result — the input is the repo's scripted subprocess fixture `GOOD_REPO_SCRIPTS` from `test/tools.spec.ts` (offline `gh api` / `npm view` answers) and the output is the tool's genuine five-dimension score card (total 88/100, grade B, verdict healthy; install is honestly no-evidence and excluded from the weighting, while maintenance/documentation/security/compliance each carry an evidence source and observation time; the card's output region is scrollable, so the screenshot shows its top section — score id, target, grade, verdict and the dimension table head). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-score
 
-Current version `0.2.36`.
+Current version `0.2.37`.
 
 **Turn any repository or npm package into a five-dimension quality scorecard with evidence links — install, maintenance, docs, security, compliance, every point traceable.**
 
@@ -409,6 +408,9 @@ pnpm run check:readmes                             # five-language README consis
 - Tests use the real `Context`/`Session`/`ToolRuntime`/`LocalJobRegistry`/storage stack with a scripted subprocess provider.
 - Real-CLI scoring (requires `gh`/`npm` on PATH and `gh` authenticated): invoke `score` from a mounted profile.
 - Release: `node scripts/release.mjs <x.y.z>` (bumps, stamps CHANGELOG, re-runs the gate, commits + tags; never pushes).
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-score-tool-card-2026-12-13.png`: `score` was run for real on the repo's scripted subprocess fixture `GOOD_REPO_SCRIPTS` from `test/tools.spec.ts` (offline `gh api` / `npm view` answers) (locally executing `tool.execute()` + `tool.output.render()`; inputs and provider answers come from the repo's test fixtures or bundled resources, and the input construction is recorded in the neighbouring `capture.json`); its output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
+
 - The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the hero banner, hand-written SVG for the structure diagram) and are safe to re-run; the older single-skin flow diagram and demo images stay in `docs/assets/` for external deep links, while the READMEs reference only the new hero and flow-v5 structure diagram, each in light and dark.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `plugin-scoring`, `quality-score`, `leaderboard`, `supply-chain`
