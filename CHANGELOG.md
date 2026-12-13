@@ -91,6 +91,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: the Spanish, Portuguese and Hindi READMEs now carry the "current version" line (`0.2.37`), matching the Chinese and English editions and `package.json`. No code/API change.
+
 ## [0.2.37] - 2026-12-13
 
 ### Changed

@@ -6,6 +6,8 @@
 
 # dsh-score
 
+Versión actual `0.2.37`.
+
 **Convierte cualquier repositorio o paquete npm en una tarjeta de calidad de cinco dimensiones con enlaces de evidencia: instalación, mantenimiento, documentación, seguridad y cumplimiento, cada punto trazable.**
 
 Puntuador local para DeepSeek Harness: recoge evidencia solo con, `gh api` y `npm view` — nunca instala, construye ni ejecuta el objetivo — y registra `no-evidence` en lugar de inventar un número.
