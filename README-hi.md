@@ -6,7 +6,7 @@
 
 # dsh-score
 
-वर्तमान संस्करण `0.2.37`।
+वर्तमान संस्करण `0.2.38`।
 
 **किसी भी रिपॉज़िटरी या npm पैकेज को साक्ष्य-लिंक वाले पाँच-आयामी गुणवत्ता कार्ड में बदलें — इंस्टॉल, रखरखाव, दस्तावेज़, सुरक्षा, अनुपालन; हर अंक ट्रेस करने योग्य।**
 
@@ -17,7 +17,7 @@ DeepSeek Harness के लिए स्थानीय स्कोरर: स�
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-score?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-score)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-score/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-score/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -379,7 +379,7 @@ profile patch में ओवरराइड का उदाहरण:
 
 | घटक | संस्करण |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.2.3-alpha.4`** (GitHub tag)। `engines.dsh` गेट `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` है; dev/test pins और `typecheck:ci` रूलर `0.2.3-alpha.4` मापते हैं। `ctx.jobs` seam `SessionId` अनुबंध का उपयोग करता है। |
+| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (GitHub tag)। `engines.dsh` गेट `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` है; dev/test pins और `typecheck:ci` रूलर `0.3.0-rc.1` मापते हैं। `ctx.jobs` seam `SessionId` अनुबंध का उपयोग करता है। |
 | Node.js | `^22.19.0 \|\| >=24.9.0` |
 | पैकेज प्रबंधक | `pnpm@11.7.0` |
 | प्लेटफ़ॉर्म | Windows / macOS / Linux (केवल-होस्ट प्लगइन) |
@@ -404,7 +404,7 @@ pnpm run build && pnpm run verify:self-contained && pnpm run verify:artifacts &&
 pnpm run check:readmes                             # पाँच-भाषा README स्थिरता
 ```
 
-- `typecheck` स्थानीय harness checkout से `@deepseek-ai/*` हल करता है; `typecheck:ci` प्रकाशित `0.2.3-alpha.4` प्रकारों के विरुद्ध जाँचता है।
+- `typecheck` स्थानीय harness checkout से `@deepseek-ai/*` हल करता है; `typecheck:ci` प्रकाशित `0.3.0-rc.1` प्रकारों के विरुद्ध जाँचता है।
 - टेस्ट असली `Context`/`Session`/`ToolRuntime`/`LocalJobRegistry`/storage स्टैक और स्क्रिप्टेड subprocess provider का उपयोग करते हैं।
 - असली CLI स्कोरिंग (`gh`/`npm` PATH पर और `gh` प्रमाणित होना चाहिए): माउंटेड profile से `score` चलाएँ।
 - रिलीज़: `node scripts/release.mjs <x.y.z>` (संस्करण बढ़ाता, CHANGELOG सील करता, गेट फिर चलाता, commit + tag; कभी push नहीं)।
