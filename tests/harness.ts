@@ -230,8 +230,9 @@ export async function mountHarness(options: HarnessOptions = {}): Promise<Harnes
   await ctx.plugin(NativeToolRegistry)
 
   if (options.jobs !== false) {
-    // AgentRegistry statically injects `sessionProjections` (its
-    // `register()` is awaited at apply time), so the registry must precede it.
+    // AgentRegistry statically injects `sessionProjections`; mount that
+    // registry first. rc.4 replaced `register()` with `enter()` + `announce()`;
+    // the harness enters the fake agent below so jobs can resolve its owner.
     await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(AgentRegistry)
     await ctx.plugin(LocalJobRegistry)
@@ -258,6 +259,6 @@ export async function mountHarness(options: HarnessOptions = {}): Promise<Harnes
 
   const agentCtx = ctx.plugin(() => {}).ctx
   const agent = makeAgent(session, agentCtx)
-  if (options.jobs !== false) ctx.agents.register(agent)
+  if (options.jobs !== false) ctx.agents.enter(agent)
   return { ctx, session, agent, subprocess, commands, backend }
 }

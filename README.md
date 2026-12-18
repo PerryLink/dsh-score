@@ -6,13 +6,13 @@
 
 # dsh-score
 
-当前版本 `0.2.38`。
+当前版本 `0.2.39`。
 
 **给任意仓库或 npm 包打一张带证据链接的五维质量评分卡——安装、维护、文档、安全、合规，每一分都能追溯。**
 
 面向 DeepSeek Harness 的本地评分器：只调、`gh api` 与 `npm view` 采证，不安装、不构建、不执行被评对象；证据缺失时如实记 `no-evidence`，绝不编数字。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -379,7 +379,7 @@ profile patch 覆盖示例：
 
 | 组件 | 版本 |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.1`**（GitHub tag）。`engines.dsh` 门控为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；dev/test 固定版本与 `typecheck:ci` 尺子都测 `0.3.0-rc.1`。`ctx.jobs` seam 使用 `SessionId` 契约。 |
+| DeepSeek Harness | **`dsh-v0.3.0-rc.4`**（GitHub tag）。`engines.dsh` 门控为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；dev/test 固定版本与 `typecheck:ci` 尺子都测 `0.3.0-rc.4`。`ctx.jobs` seam 使用 `SessionId` 契约。 |
 | Node.js | `^22.19.0 \|\| >=24.9.0` |
 | 包管理器 | `pnpm@11.7.0` |
 | 平台 | Windows / macOS / Linux（纯 host 插件） |
@@ -404,7 +404,7 @@ pnpm run build && pnpm run verify:self-contained && pnpm run verify:artifacts &&
 pnpm run check:readmes                             # 五语 README 一致性
 ```
 
-- `typecheck` 经本地 harness checkout 解析 `@deepseek-ai/*`；`typecheck:ci` 使用同一套 `0.3.0-rc.1` devDeps，并额外覆盖测试文件。
+- `typecheck` 经本地 harness checkout 解析 `@deepseek-ai/*`；`typecheck:ci` 使用同一套 `0.3.0-rc.4` devDeps，并额外覆盖测试文件。
 - 测试使用真实 `Context`/`Session`/`ToolRuntime`/`LocalJobRegistry`/存储栈，子进程 provider 为脚本化实现。
 - 真实 CLI 评分（需 PATH 有 `gh`/`npm`，`gh` 已认证）：在已挂载 profile 中调用 `score`。
 - 发布：`node scripts/release.mjs <x.y.z>`（升版本、盖 CHANGELOG、重跑门禁、提交 + tag；绝不 push）。

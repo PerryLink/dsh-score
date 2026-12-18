@@ -6,13 +6,13 @@
 
 # dsh-score
 
-Versão atual `0.2.38`.
+Versão atual `0.2.39`.
 
 **Transforme qualquer repositório ou pacote npm em um cartão de qualidade de cinco dimensões com links de evidência — instalação, manutenção, documentação, segurança e conformidade, cada ponto rastreável.**
 
 Pontuador local para DeepSeek Harness: coleta evidência apenas com, `gh api` e `npm view` — nunca instala, compila ou executa o alvo — e registra `no-evidence` em vez de inventar um número.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -379,7 +379,7 @@ Evidência estática: o selo de verificação do `dsh-plugin-doctor` é alimenta
 
 | Componente | Versão |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (tag do GitHub). O gate `engines.dsh` é `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; os pins de dev/test e a régua `typecheck:ci` medem `0.3.0-rc.1`. O seam `ctx.jobs` usa o contrato `SessionId`. |
+| DeepSeek Harness | **`dsh-v0.3.0-rc.4`** (tag do GitHub). O gate `engines.dsh` é `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; os pins de dev/test e a régua `typecheck:ci` medem `0.3.0-rc.4`. O seam `ctx.jobs` usa o contrato `SessionId`. |
 | Node.js | `^22.19.0 \|\| >=24.9.0` |
 | Gerenciador de pacotes | `pnpm@11.7.0` |
 | Plataforma | Windows / macOS / Linux (plugin somente host) |
@@ -404,7 +404,7 @@ pnpm run build && pnpm run verify:self-contained && pnpm run verify:artifacts &&
 pnpm run check:readmes                             # consistência dos README em cinco idiomas
 ```
 
-- `typecheck` resolve `@deepseek-ai/*` pelo checkout local do harness; `typecheck:ci` confere contra os tipos publicados `0.3.0-rc.1`.
+- `typecheck` resolve `@deepseek-ai/*` pelo checkout local do harness; `typecheck:ci` confere contra os tipos publicados `0.3.0-rc.4`.
 - Os testes usam o `Context`/`Session`/`ToolRuntime`/`LocalJobRegistry`/stack de storage reais com um provedor de subprocesso roteirizado.
 - Pontuação com CLI real (exige `gh`/`npm` no PATH e `gh` autenticado): invoque `score` de um perfil montado.
 - Release: `node scripts/release.mjs <x.y.z>` (sobe versão, sela o CHANGELOG, roda o gate de novo, commit + tag; nunca push).
