@@ -6,7 +6,7 @@
 
 # dsh-score
 
-Versão atual `0.2.39`.
+Versão atual `0.2.40`.
 
 **Transforme qualquer repositório ou pacote npm em um cartão de qualidade de cinco dimensões com links de evidência — instalação, manutenção, documentação, segurança e conformidade, cada ponto rastreável.**
 
