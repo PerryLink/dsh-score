@@ -6,7 +6,7 @@
 
 # dsh-score
 
-Versión actual `0.2.40`.
+Versión actual `0.2.41`.
 
 **Convierte cualquier repositorio o paquete npm en una tarjeta de calidad de cinco dimensiones con enlaces de evidencia: instalación, mantenimiento, documentación, seguridad y cumplimiento, cada punto trazable.**
 

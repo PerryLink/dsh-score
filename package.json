@@ -1,6 +1,6 @@
 {
   "name": "dsh-score",
-  "version": "0.2.40",
+  "version": "0.2.41",
   "description": "Multi-dimensional quality scoring for DeepSeek Harness plugins: scores repos or npm packages across install success, maintenance, docs, security, and protocol compliance using real CLI evidence with timestamps, outputting JSON/Markdown leaderboards.",
   "repository": {
     "type": "git",
