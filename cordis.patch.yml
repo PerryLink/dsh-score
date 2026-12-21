@@ -5,7 +5,7 @@
 # uncomment only the keys you override (defaults come from the Schemastery
 # Config schema; see README § Configuration for the full table).
 - insert:
-    - id: score
+    - id: perrylink-score
       name: dsh-score
       config:
         # Deadline for one git/gh/npm probe command in milliseconds.
