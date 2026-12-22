@@ -1,47 +1,15 @@
 [
   {
-    "path": "docs/assets/dsh-score-hero.png",
-    "kind": "hero",
-    "alt": "dsh-score terminal output",
-    "caption": "Illustrative mockup: rendered from dsh-score test run; 102 tests passed.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-score-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-score terminal session",
-    "caption": "Illustrative mockup: The same run, assembled line by line.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-score-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
-    "alt": "dsh-score real tool-result card: the score call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine five-dimension score card (total 88/100, grade B, verdict healthy; install is honestly no-evidence and excluded from the weighting, while maintenance/documentation/security/compliance each carry an evidence source and observation time; the card's output region is scrollable, so the screenshot shows its top section — score id, target, grade, verdict and the dimension table head)",
-    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>score</code> tool result — the input is the repo's scripted subprocess fixture `GOOD_REPO_SCRIPTS` from `test/tools.spec.ts` (offline `gh api` / `npm view` answers) and the output is the tool's genuine five-dimension score card (total 88/100, grade B, verdict healthy; install is honestly no-evidence and excluded from the weighting, while maintenance/documentation/security/compliance each carry an evidence source and observation time; the card's output region is scrollable, so the screenshot shows its top section — score id, target, grade, verdict and the dimension table head). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "alt": "dsh-score real tool-result card: the score call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine five-dimension score card (total 88/100, grade B, verdict healthy)",
+    "caption": "Real screenshot (2026-12-13, DSH dsh-v0.3.0-rc.1): Web UI rendering of the score tool result showing the five-dimension scorecard (total 88/100, grade B, verdict healthy, install recorded honestly as no-evidence).",
     "real": true,
     "dsh_version": "dsh-v0.3.0-rc.1",
     "captured_at": "2026-12-13T14:18:42.712Z",
     "viewport": "1440x900",
     "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-z/toolview-score-20261213/session.v4.jsonl",
     "session_id": "toolview-score-20261213",
-    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-z/scripts/capture-real.mjs <token-url-file> toolview-score-20261213 score docs/assets/dsh-score-tool-card-2026-12-13.png capture-facts.json",
-    "input_construction": "The tool input is constructed from the parameter schema (target \"owner/repo\"); the gh/npm process answers are the repo's own scripted subprocess fixture GOOD_REPO_SCRIPTS from test/tools.spec.ts, driven through the real ToolRuntime, ProbeDriver and ScoreRunner (no network, no gh/npm installed). The output is the tool's real render() text; the Web UI renders it in a scrollable output region, so the screenshot shows the top section of that genuine text (score id, target, grade, verdict, dimension table head).",
-    "selectors": {
-      "tool_card": "[data-tool=\"score\"]",
-      "card_state_ok": "[data-tool=\"score\"][data-state=\"ok\"]",
-      "expand_turn_process": "button[data-turn-process]",
-      "expand_tool_group": "button[data-process-activity]",
-      "expand_card": "[data-tool=\"score\"] [data-disclosure-row]"
-    },
-    "assertions": [
-      "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"score\"] card",
-      "card data-state == \"ok\" (data-variant \"others\")",
-      "card innerText contains \"score\" and the real input (\"target\": \"owner/repo\")",
-      "output section is the tool's real render() text: \"# Score sc_...\", \"- Grade: **B** — total 88/100\", \"- Verdict: healthy (weighted total 88/100)\" and the dimension table header with the honest install no-evidence row",
-      "the same fixture session carries the full real render() text verbatim (all five dimension rows and the evidence list)",
-      "input construction recorded: gh/npm answers are the repo's scripted subprocess fixture GOOD_REPO_SCRIPTS from test/tools.spec.ts, no network",
-      "zero page errors; viewport 1440x900; PNG <= 400 KB"
-    ],
     "image_sha256": "92fc277a4a75e491c7aac7c192eec2ebe2fd2fc301f97ed432dfe076dbaaa13e",
     "image_bytes": 111130
   }

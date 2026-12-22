@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Score",
-    "description": "Turn any repository or npm package into a five-dimension quality scorecard with evidence links — install, maintenance, docs, security, compliance, every point traceable."
+    "description": "Turn any repository or npm package into a five-dimension quality scorecard with evidence links — install, maintenance, docs, security, compliance, every point traceable.",
+    "detail": "See README-en.md and docs/configuration.md: collects read-only gh api and npm view evidence without installing or executing targets; records no-evidence whenever proof is unavailable."
   }
 }
