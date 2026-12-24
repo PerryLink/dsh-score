@@ -83,7 +83,7 @@ dsh --profile web --dump-config | grep -A2 'id: score'
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 最近核验 `dsh-v0.3.0-rc.4`（2026-12-18）
+DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 最近核验 `dsh-v0.4.0-alpha.1`（2026-12-24）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -92,7 +92,7 @@ DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 最近核验 `dsh-v0.3.0-r
 
 | 运行面 | 兼容范围 |
 | :--- | :--- |
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 
 ## 扩展与进阶
