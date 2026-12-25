@@ -83,7 +83,7 @@ A referência completa das 10 chaves de configuração está em [docs/configurat
 ## Compatibilidade
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Última verificação em `dsh-v0.3.0-rc.4` (2026-12-18)
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Última verificação em `dsh-v0.3.0-rc.4` (2026-12-18)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -92,7 +92,7 @@ DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Última verificação em `
 
 | Superfície | Faixa suportada |
 | :--- | :--- |
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 
 ## Extensões e uso avançado
