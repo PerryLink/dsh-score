@@ -27,7 +27,10 @@ dsh plugin --profile web add dsh-score
 2. 重启 profile 并确认挂载生效：
 
 ```sh
+# macOS / Linux
 dsh --profile web --dump-config | grep -A2 'id: score'
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String -Pattern 'id: score' -Context 0,2
 ```
 
 3. 在对话中调用单目标评分或批量排行榜命令：

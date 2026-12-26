@@ -28,6 +28,8 @@ dsh plugin --profile web add dsh-score
 
 ```sh
 dsh --profile web --dump-config | grep -A2 'id: score'
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String 'id: score'
 ```
 
 3. किसी रिपॉजिटरी या पैकेज बैच को स्कोर करें:

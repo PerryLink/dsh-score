@@ -136,9 +136,22 @@ export function evaluateMaintenance(input: EvalInputs): DimensionScore {
   const lastActivity = input.repo?.lastCommitAt ?? input.npm?.modifiedAt
   const archived = input.repo?.archived ?? false
 
+  const packageJson = input.repo?.packageJson ?? input.npm?.packageJson
+  let declaredMaintenance: string | undefined
+  if (typeof packageJson === 'object' && packageJson !== null) {
+    const dsh = (packageJson as Record<string, unknown>).dsh
+    if (typeof dsh === 'object' && dsh !== null && typeof (dsh as Record<string, unknown>).maintenance === 'string') {
+      declaredMaintenance = (dsh as Record<string, unknown>).maintenance as string
+    }
+  }
+
   if (archived) {
     evidence.push(link('gh-api', 'repository is archived', now))
     return { ...base, status: 'fail', score: 10, summary: 'repository is archived', evidence }
+  }
+  if (declaredMaintenance === 'retired') {
+    evidence.push(link('file-content', 'package.json dsh.maintenance is retired', now))
+    return { ...base, status: 'fail', score: 10, summary: 'marked retired in dsh.maintenance', evidence }
   }
 
   if (lastActivity === undefined && input.repo?.oldestOpenIssueAt === undefined) {
@@ -170,12 +183,20 @@ export function evaluateMaintenance(input: EvalInputs): DimensionScore {
     }
   }
 
+  if (declaredMaintenance === 'frozen') {
+    evidence.push(link('file-content', 'package.json dsh.maintenance is frozen', now))
+    if (status === 'pass') status = 'warn'
+    score = Math.min(score, 60)
+  }
+
   const openIssues = input.repo?.openIssues
-  const summary = status === 'pass'
-    ? `active (${lastActivity ?? 'no timestamp'}${openIssues === undefined ? '' : `; ${openIssues} open issues`})`
-    : status === 'warn'
-      ? `slowing (last activity ${lastActivity ?? 'unknown'})`
-      : `stale (last activity ${lastActivity ?? 'unknown'})`
+  const summary = declaredMaintenance === 'frozen'
+    ? `frozen (last activity ${lastActivity ?? 'unknown'})`
+    : status === 'pass'
+      ? `active (${lastActivity ?? 'no timestamp'}${openIssues === undefined ? '' : `; ${openIssues} open issues`})`
+      : status === 'warn'
+        ? `slowing (last activity ${lastActivity ?? 'unknown'})`
+        : `stale (last activity ${lastActivity ?? 'unknown'})`
   return { ...base, status, score, summary, evidence }
 }
 
@@ -194,7 +215,13 @@ export function evaluateDocumentation(input: EvalInputs): DimensionScore {
   const files = rawFiles.map(name => name.toLowerCase())
   const has = (name: string): boolean => files.includes(name)
   const readme = has('readme.md')
-  const languages = ['readme-zh.md', 'readme-es.md', 'readme-pt.md', 'readme-hi.md'].filter(has).length
+  const languageSlots: readonly (readonly string[])[] = [
+    ['readme-zh.md', 'readme.zh.md', 'readme-en.md', 'readme.en.md'],
+    ['readme-es.md', 'readme.es.md'],
+    ['readme-pt.md', 'readme.pt.md'],
+    ['readme-hi.md', 'readme.hi.md'],
+  ]
+  const languages = languageSlots.filter(slot => slot.some(has)).length
   const changelog = has('changelog.md')
   const security = has('security.md')
 
@@ -203,13 +230,25 @@ export function evaluateDocumentation(input: EvalInputs): DimensionScore {
     return { ...base, status: 'fail', score: 0, summary: 'README.md missing', evidence }
   }
   let score = 40 + languages * 10 + (changelog ? 10 : 0) + (security ? 10 : 0)
+  const readmeText = input.repo?.readmeText
+  let uxBonus = false
+  if (typeof readmeText === 'string' && readmeText.length > 0) {
+    const top80 = readmeText.split(/\r?\n/u).slice(0, 80).join('\n')
+    const hasFirstRun = /装完后第一句|Try this first|30 秒上手|First-run|首跑对话示例|在 DSH 会话中调用/u.test(top80)
+    const hasCrossPlatformVerify = !/--dump-config\s*\|\s*grep\b/u.test(readmeText) || /\bSelect-String\b/u.test(readmeText)
+    if (hasFirstRun && hasCrossPlatformVerify) {
+      score = Math.min(100, score + 10)
+      uxBonus = true
+      evidence.push(link('file-content', 'README top 80 lines include first-run prompt and cross-platform verification', input.now))
+    }
+  }
   let status: DimensionStatus
   if (score >= 80) status = 'pass'
   else if (score >= 50) status = 'warn'
   else status = 'fail'
   return {
     ...base, status, score,
-    summary: `${languages}/4 language READMEs${changelog ? ' + CHANGELOG' : ''}${security ? ' + SECURITY' : ''}`,
+    summary: `${languages}/4 language READMEs${changelog ? ' + CHANGELOG' : ''}${security ? ' + SECURITY' : ''}${uxBonus ? ' + quickstart' : ''}`,
     evidence,
   }
 }
@@ -237,6 +276,20 @@ export function evaluateSecurity(input: EvalInputs): DimensionScore {
   const malicious = scanMaliciousScripts(packageJson)
   if (malicious.length > 0) evidence.push(link('file-content', `suspicious install scripts: ${malicious.join('; ')}`, now))
 
+  const installHooks: string[] = []
+  if (typeof packageJson === 'object' && packageJson !== null) {
+    const scripts = (packageJson as Record<string, unknown>).scripts
+    if (typeof scripts === 'object' && scripts !== null) {
+      for (const hook of ['preinstall', 'install', 'postinstall'] as const) {
+        const val = (scripts as Record<string, unknown>)[hook]
+        if (typeof val === 'string' && val.trim().length > 0) installHooks.push(hook)
+      }
+    }
+  }
+  if (installHooks.length > 0 && malicious.length === 0) {
+    evidence.push(link('file-content', `install lifecycle scripts present: ${installHooks.join(', ')}`, now))
+  }
+
   if (!license.known && secretPatterns.length === 0 && malicious.length === 0 && scannedText.trim() === '') {
     return {
       ...base, status: 'no-evidence', score: 0,
@@ -249,6 +302,10 @@ export function evaluateSecurity(input: EvalInputs): DimensionScore {
   let score = license.acceptable ? 100 : license.known ? 40 : 0
   if (!license.known) status = 'fail'
   else if (!license.acceptable) status = 'warn'
+  if (installHooks.length > 0 && status === 'pass') {
+    status = 'warn'
+    score = Math.min(score, 60)
+  }
   if (secretPatterns.length > 0 || malicious.length > 0) {
     status = 'fail'
     score = Math.min(score, 10)
@@ -258,11 +315,13 @@ export function evaluateSecurity(input: EvalInputs): DimensionScore {
     ? `secrets leaked (${secretPatterns.join(', ')})`
     : malicious.length > 0
       ? `suspicious install scripts detected`
-      : license.acceptable
-        ? `license ${spdx ?? 'ok'}`
-        : license.known
-          ? `unrecognized license ${spdx ?? ''}`
-          : 'license missing'
+      : installHooks.length > 0
+        ? `install lifecycle script(s) present (${installHooks.join(', ')})`
+        : license.acceptable
+          ? `license ${spdx ?? 'ok'}`
+          : license.known
+            ? `unrecognized license ${spdx ?? ''}`
+            : 'license missing'
   return { ...base, status, score, summary, evidence }
 }
 
@@ -276,17 +335,31 @@ export function evaluateCompliance(input: EvalInputs): DimensionScore {
   const packageJson = input.repo?.packageJson ?? input.npm?.packageJson
   let bundlePatch = false
   let dshManifest = false
+  let dualBandDsh = false
   if (typeof packageJson === 'object' && packageJson !== null) {
-    const dsh = (packageJson as Record<string, unknown>).dsh
+    const pkgRec = packageJson as Record<string, unknown>
+    const dsh = pkgRec.dsh
     if (typeof dsh === 'object' && dsh !== null) {
       dshManifest = true
       const bundle = (dsh as Record<string, unknown>).bundle
-      if (typeof bundle === 'object' && bundle !== null && typeof (bundle as Record<string, unknown>).patch === 'string') {
-        bundlePatch = ((bundle as Record<string, unknown>).patch as string).length > 0
+      if (typeof bundle === 'object' && bundle !== null) {
+        const patch = (bundle as Record<string, unknown>).patch
+        if (typeof patch === 'string') bundlePatch = patch.trim().length > 0
+        else if (Array.isArray(patch)) bundlePatch = patch.length > 0 && patch.every(p => typeof p === 'string' && p.trim().length > 0)
       }
+    }
+    const engines = pkgRec.engines
+    if (typeof engines === 'object' && engines !== null && typeof (engines as Record<string, unknown>).dsh === 'string') {
+      const range = (engines as Record<string, unknown>).dsh as string
+      if (/0\.3\./u.test(range) && /0\.4\./u.test(range)) dualBandDsh = true
+    }
+    const workshop = pkgRec.dshWorkshop
+    if (typeof workshop === 'object' && workshop !== null && (workshop as Record<string, unknown>).schemaVersion === 1) {
+      evidence.push(link('file-content', 'dshWorkshop v1 transactional suite manifest present', now))
     }
   }
   if (dshManifest) evidence.push(link('file-content', `dsh manifest ${bundlePatch ? 'with' : 'without'} bundle.patch`, now))
+  if (dualBandDsh) evidence.push(link('file-content', 'engines.dsh covers both 0.3.x and 0.4.x bands', now))
 
   const topics = input.repo?.topics ?? []
   const keywords = input.npm?.keywords ?? []
@@ -305,12 +378,13 @@ export function evaluateCompliance(input: EvalInputs): DimensionScore {
   if (bundlePatch) score += 60
   else if (dshManifest) score += 20
   if (topicLabel) score += 20
+  if (dualBandDsh) score += 10
   if (topics.length > 0) score += Math.min(topics.length, 10) // richer topic set is a weak positive
   score = Math.min(score, 100)
 
   const status: DimensionStatus = score >= 80 ? 'pass' : score >= 40 ? 'warn' : 'fail'
   const summary = bundlePatch
-    ? 'dsh.bundle.patch declared'
+    ? (dualBandDsh ? 'dsh.bundle.patch declared (0.3.x/0.4.x)' : 'dsh.bundle.patch declared')
     : dshManifest
       ? 'dsh manifest without bundle.patch'
       : 'no dsh manifest'

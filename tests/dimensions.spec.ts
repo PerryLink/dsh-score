@@ -147,4 +147,38 @@ describe('evaluateAll', () => {
     const all = evaluateAll(inputs({}))
     expect(Object.keys(all).sort()).toEqual(['compliance', 'documentation', 'install', 'maintenance', 'security'])
   })
+
+  it('scores maintenance frozen/retired, benign postinstall warning, quickstart bonus, and 0.3/0.4 dual-band compliance', () => {
+    expect(evaluateMaintenance(inputs({ repo: { packageJson: { dsh: { maintenance: 'retired' } } } }))).toMatchObject({ status: 'fail', score: 10 })
+    expect(evaluateMaintenance(inputs({ repo: { lastCommitAt: '2026-08-10T00:00:00.000Z', packageJson: { dsh: { maintenance: 'frozen' } } } }))).toMatchObject({ status: 'warn', score: 60 })
+    expect(evaluateSecurity(inputs({ repo: { licenseSpdx: 'Apache-2.0', packageJson: { scripts: { postinstall: 'node check.js' } } } }))).toMatchObject({ status: 'warn', score: 60 })
+    expect(evaluateDocumentation(inputs({
+      repo: {
+        files: ['README.md', 'CHANGELOG.md', 'SECURITY.md'],
+        readmeText: '# demo\n\n装完后第一句：跑一次检查\ndsh --dump-config | Select-String demo\n',
+      },
+    }))).toMatchObject({ status: 'warn', score: 70 })
+    expect(evaluateCompliance(inputs({
+      repo: {
+        packageJson: {
+          engines: { dsh: '>=0.3.0-rc.4 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0' },
+          dsh: { bundle: { patch: ['./a.yml', './b.yml'] } },
+        },
+        topics: ['dsh-plugin'],
+      },
+    }))).toMatchObject({ status: 'pass', score: 91 })
+    expect(evaluateDocumentation(inputs({
+      repo: { files: ['README.md', 'README-en.md', 'CHANGELOG.md', 'SECURITY.md'] },
+    }))).toMatchObject({ status: 'warn', score: 70, summary: '1/4 language READMEs + CHANGELOG + SECURITY' })
+    const wsCompliance = evaluateCompliance(inputs({
+      repo: {
+        packageJson: {
+          dsh: { bundle: { patch: './cordis.patch.yml' } },
+          dshWorkshop: { schemaVersion: 1, installMode: 'transactional', rollbackOnFailure: true, members: ['a'] },
+        },
+        topics: ['dsh-plugin'],
+      },
+    }))
+    expect(wsCompliance.evidence.some(e => e.detail.includes('dshWorkshop v1'))).toBe(true)
+  })
 })

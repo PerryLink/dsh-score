@@ -27,7 +27,10 @@ dsh plugin --profile web add dsh-score
 2. Reload the profile and verify the plugin mounted:
 
 ```sh
+# macOS / Linux
 dsh --profile web --dump-config | grep -A2 'id: score'
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String -Pattern 'id: score' -Context 0,2
 ```
 
 3. Score a repository or batch of packages:
