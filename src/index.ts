@@ -71,6 +71,8 @@ export function apply(ctx: Context, config: Config): void {
   const resolved = resolveConfig(config)
   const log = (line: string): void => { ctx.logger('score').info(line) }
 
+  const fiber = (ctx as { fiber?: { signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } }).fiber
+
   // Single-flight domain open; failures surface at first use (the earliest
   // resolvable point for an async open) and are logged once.
   const storageDomain = ctx.get('storageDomain')
@@ -79,8 +81,13 @@ export function apply(ctx: Context, config: Config): void {
     : (async () => storageDomain.open(scoreDomainSpec))()
   domainPromise.catch((error: unknown) => { log(`score domain unavailable: ${String(error)}`) })
   const domain = (): typeof domainPromise => domainPromise
-  ctx.effect(() => () => {
-    void domainPromise.then(handle => handle.close()).catch(() => { /* open failure has nothing to close */ })
+  ctx.effect(() => async () => {
+    try {
+      const handle = await domainPromise
+      await handle.close()
+    } catch {
+      /* open failure has nothing to close */
+    }
   }, 'dsh-score score domain close')
 
   const driver = new ProbeDriver({ ctx, config: resolved, log })
@@ -105,6 +112,12 @@ export function apply(ctx: Context, config: Config): void {
 
   // Warm the CLI locations once at load: a missing gh/npm then fails the first
   // score immediately instead of mid-pipeline.
-  void driver.locate('gh').catch((error: unknown) => { log(`gh CLI unavailable: ${String(error)}`) })
-  void driver.locate('npm').catch((error: unknown) => { log(`npm CLI unavailable: ${String(error)}`) })
+  if (!fiber?.signal?.aborted) {
+    for (const bin of ['gh', 'npm'] as const) {
+      const locateTask = driver.locate(bin).catch((error: unknown) => {
+        if (!fiber?.signal?.aborted) log(`${bin} CLI unavailable: ${String(error)}`)
+      })
+      void (fiber?.task ? fiber.task(locateTask) : locateTask)
+    }
+  }
 }

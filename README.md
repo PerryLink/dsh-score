@@ -12,6 +12,11 @@
 
 *真实截图（2026-12-13，DSH `dsh-v0.3.0-rc.1`）：Web UI 中 `score` 工具返回的五维评分卡（总分 88/100、等第 B、verdict healthy，`install` 如实记 `no-evidence` 不参与加权）。*
 
+
+### 装完后第一句试试
+
+> 使用 dsh-score 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-score` 是面向 DeepSeek Harness 的本地五维质量评分器：输入任意 GitHub 仓库或 npm 包名，仅通过只读 `gh api`、`npm view` 与可选 `test_drive` 域采证，输出带时间戳与来源链接的结构化评分卡（`schema: "dsh-score/v1"`）或 JSON + Markdown 排行榜。证据缺失的维度如实标记 `no-evidence`（0 分且剔出加权分母），绝不估算填空。
@@ -38,6 +43,11 @@ dsh --profile web --dump-config | Select-String -Pattern 'id: score' -Context 0,
 ```text
 /score owner/repo
 ```
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -86,7 +96,7 @@ dsh --profile web --dump-config | Select-String -Pattern 'id: score' -Context 0,
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 最近核验 `dsh-v0.4.0-alpha.1`（2026-12-24）
+DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -95,7 +105,7 @@ DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` �
 
 | 运行面 | 兼容范围 |
 | :--- | :--- |
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 
 ## 扩展与进阶
