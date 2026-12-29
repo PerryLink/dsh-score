@@ -89,6 +89,8 @@ Full 10-key configuration reference is in [docs/configuration.md](docs/configura
 DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Last verified on `dsh-v0.4.0-rc.1` (2026-12-24)
 <!-- /automd:compat -->
 
+On Cordis 4.3.0, the plugin uses `Fiber.task` callbacks to locate `gh` and `npm` at startup. On earlier versions without this method, it starts the lookups directly.
+
 <!-- automd:npm-downloads -->
 > npm total downloads: **14,141** (2026-08-17 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-08-17:2026-12-21/dsh-score); raw npm count incl. CI/mirrors/bots)
 <!-- /automd:npm-downloads -->

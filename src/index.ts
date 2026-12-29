@@ -71,7 +71,7 @@ export function apply(ctx: Context, config: Config): void {
   const resolved = resolveConfig(config)
   const log = (line: string): void => { ctx.logger('score').info(line) }
 
-  const fiber = (ctx as { fiber?: { signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } }).fiber
+  const fiber = (ctx as { fiber?: { signal?: AbortSignal; task?: <T>(callback: () => T | PromiseLike<T>) => Promise<T> } }).fiber
 
   // Single-flight domain open; failures surface at first use (the earliest
   // resolvable point for an async open) and are logged once.
@@ -114,10 +114,14 @@ export function apply(ctx: Context, config: Config): void {
   // score immediately instead of mid-pipeline.
   if (!fiber?.signal?.aborted) {
     for (const bin of ['gh', 'npm'] as const) {
-      const locateTask = driver.locate(bin).catch((error: unknown) => {
-        if (!fiber?.signal?.aborted) log(`${bin} CLI unavailable: ${String(error)}`)
-      })
-      void (fiber?.task ? fiber.task(locateTask) : locateTask)
+      const locateTask = async (): Promise<void> => {
+        try {
+          await driver.locate(bin)
+        } catch (error) {
+          if (!fiber?.signal?.aborted) log(`${bin} CLI unavailable: ${String(error)}`)
+        }
+      }
+      void (fiber?.task ? fiber.task(locateTask) : locateTask())
     }
   }
 }

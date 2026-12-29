@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Fixed activation on Cordis 4.3.0 by registering CLI lookup callbacks with `Fiber.task`.
+
 ## [0.2.44] - 2026-12-27
 
 - Compatibility: support DeepSeek Harness `0.4.0-rc.1` and Node `>=24.9.0 <25 || >=26.13.1`.

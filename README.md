@@ -99,6 +99,8 @@ dsh --profile web --dump-config | Select-String -Pattern 'id: score' -Context 0,
 DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
 <!-- /automd:compat -->
 
+在 Cordis 4.3.0 上，插件通过 `Fiber.task` 回调预先定位 `gh` 和 `npm`。旧版没有该方法时，插件直接发起定位。
+
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**14,141**（2026-08-17 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-08-17:2026-12-21/dsh-score)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
