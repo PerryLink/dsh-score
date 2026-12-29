@@ -88,6 +88,8 @@ A referência completa das 10 chaves de configuração está em [docs/configurat
 DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Última verificação em `dsh-v0.4.0-rc.1` (2026-12-24)
 <!-- /automd:compat -->
 
+No Cordis 4.3.0, o plugin usa callbacks de `Fiber.task` para localizar `gh` e `npm` na inicialização. Nas versões anteriores sem esse método, inicia as buscas diretamente.
+
 <!-- automd:npm-downloads -->
 > Downloads acumulados no npm: **14,141** (2026-08-17 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-08-17:2026-12-21/dsh-score); contagem bruta do npm incl. CI/espelhos/bots)
 <!-- /automd:npm-downloads -->

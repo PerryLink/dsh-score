@@ -88,6 +88,8 @@ dsh --profile web --dump-config | Select-String 'id: score'
 DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · अंतिम सत्यापन `dsh-v0.4.0-rc.1` (2026-12-24)
 <!-- /automd:compat -->
 
+Cordis 4.3.0 पर प्लगइन शुरू होते समय `gh` और `npm` का पता लगाने के लिए `Fiber.task` कॉलबैक का उपयोग करता है। पुराने संस्करणों में यह विधि न होने पर प्लगइन सीधे खोज शुरू करता है।
+
 <!-- automd:npm-downloads -->
 > npm कुल डाउनलोड: **14,141** (2026-08-17 से 2026-12-21, [आधिकारिक API](https://api.npmjs.org/downloads/point/2026-08-17:2026-12-21/dsh-score); npm आधिकारिक गणना, CI/मिरर/बॉट सहित)
 <!-- /automd:npm-downloads -->
