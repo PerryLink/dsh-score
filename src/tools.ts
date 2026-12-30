@@ -283,7 +283,7 @@ export function allTools(services: ToolServices) {
   const score = defineTool({
     name: 'score',
     description:
-      'Score one DeepSeek Harness plugin target (a GitHub repo spec or an npm package name) across five dimensions from REAL CLI evidence: install success (consuming dsh-test-drive results when present), maintenance activity, documentation completeness, security scan (license, secret leaks, malicious install scripts), and protocol compliance (dsh.bundle.patch + dsh-plugin topic). Every conclusion carries an evidence link and audit timestamp; a dimension without evidence is honestly reported as no-evidence, never fabricated. Returns a risk card with a weighted total and letter grade. Use background: true for a slow target.',
+      'Score one DeepSeek Harness plugin target (a GitHub repo spec or an npm package name) across five dimensions from REAL CLI evidence: install success (consuming dsh-test-drive results when…',
     parameters: {
       target: {
         type: 'string',
@@ -339,6 +339,7 @@ export function allTools(services: ToolServices) {
       schema: { oneOf: [scoreResultSchema, leaderboardSchema] },
       render: (_args, value) => renderReport(value as unknown as ScoreResult | LeaderboardRecord),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const domain = await services.domain()
       if (args.id === undefined || args.id === '') {
@@ -365,7 +366,7 @@ export function allTools(services: ToolServices) {
   const scoreBadge = defineTool({
     name: 'score_badge',
     description:
-      'Generate an embeddable README badge and the five-dimension JSON for one plugin target. Scores the target through the cache (or fetches a stored score card by id) and returns a shields.io flat SVG badge, its documented endpoint URL, a Markdown embed snippet, and the compact five-dimension JSON (install/maintenance/documentation/security/compliance each with status, score, weight, summary) plus the weighted total and letter grade. A dimension without evidence is reported honestly as no-evidence (grey, score 0), never fabricated.',
+      'Generate an embeddable README badge and the five-dimension JSON for one plugin target. Scores the target through the cache (or fetches a stored score card by id) and returns a shields.io flat…',
     parameters: {
       target: {
         type: 'string',
@@ -384,6 +385,7 @@ export function allTools(services: ToolServices) {
       schema: badgeJsonSchema,
       render: (_args, value) => renderBadge(value as unknown as BadgeJson),
     },
+    isConcurrencySafe: (args) => typeof args.id === 'string' && args.id !== '',
     timeoutMs: scoreDeadlineMs(services.config),
     async execute(args, exec) {
       const hasTarget = args.target !== undefined && args.target !== ''

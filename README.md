@@ -15,7 +15,7 @@
 
 ### 装完后第一句试试
 
-> 使用 dsh-score 对当前工作区执行一次快速检查并输出结构化摘要。
+> 输入 `/score PerryLink/dsh-local-ai` 或调用 `score` 工具，为指定 GitHub 仓库或 npm 包生成带证据来源链接的五维评分卡。
 
 ## 简介
 
@@ -96,7 +96,7 @@ dsh --profile web --dump-config | Select-String -Pattern 'id: score' -Context 0,
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
+DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`（已对齐 `0.4.1-alpha.1` 与 PTC 默认模式）· Node `^24.22.3 || >=26.13.1` · 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -105,8 +105,8 @@ DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 ||
 
 | 运行面 | 兼容范围 |
 | :--- | :--- |
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0` |
-| Node.js | `>=24.9.0 <25 || >=26.13.1` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0`（含 `0.4.1-alpha.1`） |
+| Node.js | `^24.22.3 \|\| >=26.13.1` |
 
 ## 扩展与进阶
 

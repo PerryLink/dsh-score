@@ -287,45 +287,61 @@ export class ProbeDriver {
     // enclosing foreground score has the larger budget computed by
     // `scoreDeadlineMs` in `tools.ts`, which covers the worst case of 8
     // sequential probes (7 here in `probeRepo` plus `probeNpm`).
-    const deadline = AbortSignal.timeout(this.deps.config.probeTimeoutMs)
-    const merged = signal === undefined ? deadline : AbortSignal.any([signal, deadline])
+    const controller = new AbortController()
+    let timedOut = false
+    const onParentAbort = () => controller.abort(signal?.reason)
+    if (signal !== undefined) {
+      if (signal.aborted) controller.abort(signal.reason)
+      else signal.addEventListener('abort', onParentAbort, { once: true })
+    }
+    const deadlineTimer = setTimeout(() => {
+      timedOut = true
+      controller.abort(new DOMException('probe timed out', 'TimeoutError'))
+    }, this.deps.config.probeTimeoutMs)
+    if (typeof deadlineTimer.unref === 'function') deadlineTimer.unref()
+    const merged = controller.signal
     let handle
     try {
-      const [resolved, ...prefix] = await this.locate(program)
-      if (resolved === undefined) throw new Error(`${program} location resolved to an empty argv`)
-      const spec: SubprocessSpawnSpec = {
-        argv: [resolved, ...prefix, ...args],
-        cwd: process.cwd(),
-        stdio: {
-          stdin: 'ignore',
-          stdout: { maxBytes: COLLECT_MAX_BYTES, spill: { maxBytes: SPILL_MAX_BYTES } },
-          stderr: { maxBytes: COLLECT_MAX_BYTES, spill: { maxBytes: SPILL_MAX_BYTES } },
-        },
-        graceMs: PROBE_GRACE_MS,
-        signal: merged,
+      try {
+        const [resolved, ...prefix] = await this.locate(program)
+        if (resolved === undefined) throw new Error(`${program} location resolved to an empty argv`)
+        const spec: SubprocessSpawnSpec = {
+          argv: [resolved, ...prefix, ...args],
+          cwd: process.cwd(),
+          stdio: {
+            stdin: 'ignore',
+            stdout: { maxBytes: COLLECT_MAX_BYTES, spill: { maxBytes: SPILL_MAX_BYTES } },
+            stderr: { maxBytes: COLLECT_MAX_BYTES, spill: { maxBytes: SPILL_MAX_BYTES } },
+          },
+          graceMs: PROBE_GRACE_MS,
+          signal: merged,
+        }
+        handle = this.deps.ctx.subprocess.spawn(spec)
+      } catch (error) {
+        return { exitCode: null, stdout: '', stderr: `spawn failed: ${String(error)}`, truncated: false, durationMs: Date.now() - started, timedOut: false }
       }
-      handle = this.deps.ctx.subprocess.spawn(spec)
-    } catch (error) {
-      return { exitCode: null, stdout: '', stderr: `spawn failed: ${String(error)}`, truncated: false, durationMs: Date.now() - started, timedOut: false }
-    }
-    let outcome
-    try {
-      outcome = await handle.done
-    } catch (error) {
-      return { exitCode: null, stdout: '', stderr: `spawn failed: ${String(error)}`, truncated: false, durationMs: Date.now() - started, timedOut: false }
-    }
-    const stdoutRead = handle.collected.stdout?.readFrom(0)
-    const stderrRead = handle.collected.stderr?.readFrom(0)
-    const stdout = stdoutRead?.text ?? ''
-    const stderr = stderrRead?.text ?? ''
-    const truncated = (stdoutRead?.lossy ?? false) || (stderrRead?.lossy ?? false)
-    return {
-      exitCode: outcome.exitCode,
-      stdout,
-      stderr,
-      truncated,
-      durationMs: Date.now() - started,
-      timedOut: deadline.aborted && (signal === undefined || !signal.aborted),
+      let outcome
+      try {
+        outcome = await handle.done
+      } catch (error) {
+        return { exitCode: null, stdout: '', stderr: `spawn failed: ${String(error)}`, truncated: false, durationMs: Date.now() - started, timedOut: false }
+      }
+      const stdoutRead = handle.collected.stdout?.readFrom(0)
+      const stderrRead = handle.collected.stderr?.readFrom(0)
+      const stdout = stdoutRead?.text ?? ''
+      const stderr = stderrRead?.text ?? ''
+      const truncated = (stdoutRead?.lossy ?? false) || (stderrRead?.lossy ?? false)
+      return {
+        exitCode: outcome.exitCode,
+        stdout,
+        stderr,
+        truncated,
+        durationMs: Date.now() - started,
+        timedOut: timedOut && (signal === undefined || !signal.aborted),
+      }
+    } finally {
+      clearTimeout(deadlineTimer)
+      if (signal !== undefined) signal.removeEventListener('abort', onParentAbort)
     }
   }
 
